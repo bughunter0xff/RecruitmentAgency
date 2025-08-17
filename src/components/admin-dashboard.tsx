@@ -1,0 +1,9 @@
+import { getServerSession } from "next-auth"; import { authOptions } from "@/lib/auth"; import { prisma } from "@/lib/db"; import AdminTable from "./admin-table";
+export default async function AdminDashboard(){ const session = await getServerSession(authOptions);
+  const apps = await prisma.application.findMany({ include:{ job:true }, orderBy:{ createdAt:"desc" } });
+  const totals = { total: apps.length, shortlisted: apps.filter(a=>a.status==="Shortlisted").length, interview: apps.filter(a=>a.status==="Interview").length, placed: apps.filter(a=>a.status==="Placed").length };
+  return (<main className="container py-10 grid lg:grid-cols-3 gap-6">
+    <div className="lg:col-span-2"><div className="card p-5"><div className="flex items-center justify-between"><div><div className="text-xl font-semibold">Applications Inbox</div><div className="text-sm text-neutral-500">Filter, update status, export. Employer share link per job (shareToken) is available in DB.</div></div><div className="flex gap-2"><a href="/api/export/applications" className="btn btn-secondary">Export CSV</a></div></div><div className="mt-4"><AdminTable initApps={apps}/></div></div></div>
+    <div className="space-y-4"><div className="card p-5"><div className="text-xl font-semibold">Analytics</div><div className="grid grid-cols-2 gap-3 mt-4 text-sm"><Metric label="Total" value={totals.total}/><Metric label="Shortlisted" value={totals.shortlisted}/><Metric label="Interview" value={totals.interview}/><Metric label="Placed" value={totals.placed}/></div></div></div>
+  </main>); }
+function Metric({label, value}:{label:string, value:number}){ return <div className="rounded-xl border border-neutral-200 p-3"><div className="text-xs text-neutral-500">{label}</div><div className="text-lg font-semibold">{value}</div></div>; }

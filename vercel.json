@@ -1,0 +1,8 @@
+{ "version": 2,
+  "builds": [{ "src": "src/app/**", "use": "@vercel/next" }],
+  "env": {
+    "NEXTAUTH_URL": "@nextauth_url", "NEXTAUTH_SECRET": "@nextauth_secret", "DATABASE_URL": "@database_url",
+    "S3_REGION": "@s3_region", "S3_BUCKET": "@s3_bucket", "S3_ACCESS_KEY_ID": "@s3_access_key_id", "S3_SECRET_ACCESS_KEY": "@s3_secret_access_key",
+    "S3_ENDPOINT": "@s3_endpoint", "S3_PUBLIC_BASE_URL": "@s3_public_base_url", "S3_FORCE_PATH_STYLE": "@s3_force_path_style"
+  }
+}

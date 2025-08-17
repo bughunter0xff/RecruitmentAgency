@@ -1,0 +1,68 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Job {
+  id           String   @id @default(cuid())
+  title        String
+  company      String
+  location     String
+  type         String
+  minSalary    Int?
+  maxSalary    Int?
+  currency     String?  @default("INR")
+  experience   String
+  tags         String[]
+  status       String   @default("OPEN")
+  description  String
+  requirements String[]
+  postedAt     DateTime @default(now())
+  expiresAt    DateTime?
+  shareToken   String?  @unique
+  applications Application[]
+}
+
+model Application {
+  id               String   @id @default(cuid())
+  jobId            String?
+  job              Job?     @relation(fields: [jobId], references: [id])
+  source           String
+  name             String
+  email            String
+  phone            String
+  city             String?
+  experienceYears  Int?
+  education        String?
+  skills           String[]
+  currentCTC       String?
+  expectedCTC      String?
+  noticePeriod     String?
+  links            Json?
+  resumeKey        String?
+  coverLetter      String?
+  status           String   @default("Submitted")
+  timeline         Json
+  candidateEmail   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Candidate {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role { ADMIN }
